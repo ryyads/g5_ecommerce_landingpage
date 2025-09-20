@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TIX AND FLICKS</title>
+    <link rel="stylesheet" href="{% static 'landing_page/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <h1 class="name_title">TIX AND FLICKS</h1>
+        <ul>
+            <li><a href="{% url 'landing_page' %}">HOME</a></li>
+            <li><a href="{% url 'landing_page' %}">MOVIES</a></li>
+            <li><a href="#">CINEMAS</a></li>
+        </ul>
+    </nav>
+
+    <section class="tabs">
+        <a href="{% url 'landing_page' %}">
+            <button class="active">NOW SHOWING</button>
+        </a>
+        <a href="{% url 'coming_soon' %}">
+            <button>COMING SOON</button>
+        </a>
+    </section>
+
+    <section class="movie-grid">
+        {% for movie in movies %}
+        <div class="movie-card">
+           <img src="{{ movie.image.url }}" alt="{{ movie.title }}">
+
+            <h3>{{ movie.title }}</h3>
+            <button>Buy Tickets</button>
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="view-all">
+        <button>View All Movies</button>
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <ul>
+            <li><a href="{% url 'landing_page' %}">NOW SHOWING</a></li>
+            <li><a href="{% url 'coming_soon' %}">COMING SOON</a></li>
+            <li><a href="#">ABOUT</a></li>
+            <li><a href="#">CONTACT US</a></li>
+        </ul>
+        <div class="copyright">Copyright 2025 TIX AND FLICKS All Rights Reserved.</div>
+    </footer>
+</body>
+</html>
